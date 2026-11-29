@@ -20,8 +20,10 @@ mandatory.
 
 ```
 Browser (admin UI)
-  -> sign in with phone + SMS code (admin-otp: code sent only to numbers in
-     admin_users; verify_gate locks out after 5 tries / 15 min)
+  -> sign in with phone + SMS code (admin-otp "request": code sent only to
+     numbers in admin_users, others told "not an administrator"; "verify":
+     code checked on the server, session returned only for admins, 5 tries /
+     15 min). Every page then calls admin-api whoami; non-admins are signed out.
   -> every call: POST admin-api with the user's access token
 Admin-api (edge function, project rrbmjiilxlkspsnhbpve = prod)
   -> 1. valid session?
@@ -71,6 +73,13 @@ production project, not staging.
 - The API accepts requests only from its own origin allowlist (`localhost:3000` for development, `admin.advicesahi.com` for production).
 - Secrets: no `SUPABASE_SECRET_KEY` or service key in this repo. Only the public publishable key is used in the UI. Never commit `.env.local`.
 - Passwords are never written to code, migrations, or docs.
+- 2026-11-29: the login page used to say "code sent" for any number and
+  completed sign-in in the browser, so an app user could land on the empty
+  admin shell (no data: admin-api always refused them). Fixed: non-admin
+  numbers are rejected at the send step, the code is verified in admin-otp,
+  and a valid code for a non-admin is revoked. No admin phone has a fixed
+  test code on prod (checked). The old "verify_gate" action was removed once
+  this build (3873efc) was live.
 
 ## Known constraints
 
