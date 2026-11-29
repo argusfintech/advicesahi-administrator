@@ -6,23 +6,28 @@ import { supabase } from "@/lib/supabase";
 
 const OTP_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/admin-otp`;
 
-// OTP-only login (Twilio Verify, same provider the main app already uses on
-// this Supabase project), founder's instruction 2026-11-10 — replacing the
-// earlier phone+password design. admin-otp's own allowlist check
-// (admin_users) + rate limits are the real gate: a code is only ever
-// actually sent to a phone already in admin_users, and the response is
-// identical either way so this can't be used to probe which numbers are
-// admins.
-//
-// reCAPTCHA v3 (admin-login-captcha) was built and wired in here too, then
-// paused per founder instruction, 2026-11-10 — removed from this page, but
-// the edge function is still deployed and untouched if this needs to come
-// back; re-adding it here is the only step required.
-//
-// The real completion (verifyOtp) still goes straight to Supabase Auth from
-// the browser — admin-otp's "verify_gate" action only adds a tighter lockout
-// (5 attempts/15 min) in front of that, same shape as the main app's own
-// link-session otp_verify gate.
+// OTP-only login (Twilio Verify). admin-otp is the gate for both steps:
+// "request" sends a code only to a phone in admin_users and says so plainly
+// when a number isn't an administrator; "verify" checks the code on the
+// server and hands back a session only for an admin (a non-admin's session
+// is revoked at once). Founder decision 2026-11-29.
+const MESSAGES: Record<string, string> = {
+  not_admin: "This number is not an administrator. Access denied.",
+  rate_limited: "Too many tries. Please wait 15 minutes.",
+  invalid_phone: "Enter a valid 10-digit Indian mobile number.",
+  bad_code: "That code didn't match. Try again.",
+  send_failed: "Could not send the code. Try again in a minute.",
+};
+
+async function otp(body: Record<string, string>): Promise<{ ok: boolean; reason?: string; session?: { access_token: string; refresh_token: string } }> {
+  try {
+    const res = await fetch(OTP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await res.json();
+  } catch {
+    return { ok: false, reason: "send_failed" };
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [phone, setPhone] = useState("");
@@ -37,13 +42,9 @@ export default function LoginPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-
-    await fetch(OTP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "request", phone: e164() }),
-    }).catch(() => {});
+    const r = await otp({ action: "request", phone: e164() });
     setBusy(false);
+    if (!r.ok) { setError(MESSAGES[r.reason ?? ""] ?? MESSAGES.send_failed); return; }
     setCodeSent(true);
   };
 
@@ -51,25 +52,15 @@ export default function LoginPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-
-    const gateRes = await fetch(OTP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "verify_gate", phone: e164() }),
-    }).catch(() => null);
-    const gate = await gateRes?.json().catch(() => ({ ok: false }));
-    if (!gate?.ok) {
+    const r = await otp({ action: "verify", phone: e164(), code: code.trim() });
+    if (!r.ok || !r.session) {
       setBusy(false);
-      setError("Too many tries. Please wait 15 minutes.");
+      setError(MESSAGES[r.reason ?? ""] ?? MESSAGES.bad_code);
       return;
     }
-
-    const { error: verifyErr } = await supabase.auth.verifyOtp({ phone: e164(), token: code, type: "sms" });
+    const { error: sessErr } = await supabase.auth.setSession(r.session);
     setBusy(false);
-    if (verifyErr) {
-      setError("That code didn't match. Try again.");
-      return;
-    }
+    if (sessErr) { setError("Sign-in failed. Try again."); return; }
     router.replace("/dashboard");
   };
 

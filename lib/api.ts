@@ -3,6 +3,7 @@ import { supabase } from "./supabase";
 const API_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/admin-api`;
 
 export type AdminAction =
+  | { action: "whoami" }
   | { action: "summary" }
   | { action: "advisors_list" }
   | { action: "advisor_detail"; advisor_id: string }
