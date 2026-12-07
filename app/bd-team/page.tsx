@@ -8,6 +8,7 @@ import { STATUS_LABEL, fmtPhone, sourceLabel } from "@/lib/bd";
 type Member = {
   user_id: string; full_name: string; phone: string; active: boolean; daily_target: number; created_at: string;
   leads: number; by_stage: Record<string, number>; signed_up: number; activities_7d: number; open_tickets: number;
+  target: { target: number; paid: number; on_trial: number; days_left: number; expected_by_now: number } | null;
 };
 type Lead = {
   id: string; bd_user_id: string; full_name: string; phone: string; email: string | null; source: string; territory: string | null;
@@ -66,7 +67,7 @@ export default function BdTeamPage() {
       {team && team.length === 0 && <p className="card muted">No BDs yet. BD accounts are added by phone number on the server.</p>}
       {team && team.length > 0 && (
         <table>
-          <thead><tr><th>BD</th><th>Phone</th><th>Leads</th><th>In pipeline</th><th>Signed up</th><th>Activity (7 days)</th><th>Open tickets</th><th>Since</th></tr></thead>
+          <thead><tr><th>BD</th><th>Phone</th><th>Leads</th><th>In pipeline</th><th>Signed up</th><th>Paid / target</th><th>Activity (7 days)</th><th>Open tickets</th><th>Since</th></tr></thead>
           <tbody>
             {team.map((m) => (
               <tr key={m.user_id}>
@@ -75,6 +76,10 @@ export default function BdTeamPage() {
                 <td>{m.leads}</td>
                 <td className="muted">{Object.entries(m.by_stage).map(([s, n]) => `${STATUS_LABEL[s] ?? s} ${n}`).join(" · ") || "—"}</td>
                 <td>{m.signed_up}</td>
+                <td>{m.target ? <>
+                  <span className={`tag ${m.target.paid >= m.target.expected_by_now ? "good" : "warn"}`}>{m.target.paid} / {m.target.target}</span>
+                  <div className="muted">{m.target.on_trial} on trial · {m.target.days_left}d left</div>
+                </> : "—"}</td>
                 <td>{m.activities_7d}</td>
                 <td>{m.open_tickets ? <span className="tag warn">{m.open_tickets}</span> : 0}</td>
                 <td>{fmtDate(m.created_at)}</td>
