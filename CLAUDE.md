@@ -100,6 +100,9 @@ production project, not staging.
 
 - Admin login uses the staging project's Auth. Its phone number must not be
   a customer or advisor account. The current admin account is the founder's own number.
+- Exception (founder decision 2026-12-07): the first two BDs, Joseph
+  Sugirtharaj and Muralidharan Swaminathan, sign in with phones that are also
+  their advisor accounts in the app.
 - Last-opened tracking is not built. It was deferred by the founder.
 - Support tickets and policy import tickets are read-only for now.
 
