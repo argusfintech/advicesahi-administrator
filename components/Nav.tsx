@@ -10,6 +10,10 @@ export function Nav() {
   const pathname = usePathname();
   const router = useRouter();
   const [role, setRole] = useState<"admin" | "bd" | null>(null);
+  const [open, setOpen] = useState(false);
+
+  // Close the phone menu whenever the page changes.
+  useEffect(() => { setOpen(false); }, [pathname]);
 
   useEffect(() => {
     const refresh = (signedIn: boolean) => {
@@ -31,29 +35,28 @@ export function Nav() {
     router.replace("/login");
   };
 
+  const links = role === "admin"
+    ? [["/dashboard", "Dashboard"], ["/advisors", "Advisors"], ["/irdai", "IRDAI approvals"], ["/clients", "Clients"],
+       ["/reports", "Reports"], ["/incidents", "Incidents"], ["/bd-team", "BD team"]]
+    : [["/bd", "Cockpit"], ["/bd/leads", "Leads"], ["/bd/advisors", "Advisors"], ["/bd/tickets", "Tickets"]];
+  const isActive = (href: string) =>
+    href === "/bd" ? pathname === "/bd" : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <nav className="nav">
-      {role === "admin" ? (
-        <>
-          <strong>AdviceSahi Administrator</strong>
-          <Link href="/dashboard">Dashboard</Link>
-          <Link href="/advisors">Advisors</Link>
-          <Link href="/irdai">IRDAI approvals</Link>
-          <Link href="/clients">Clients</Link>
-          <Link href="/reports">Reports</Link>
-          <Link href="/incidents">Incidents</Link>
-          <Link href="/bd-team">BD team</Link>
-        </>
-      ) : (
-        <>
-          <strong>AdviceSahi BD</strong>
-          <Link href="/bd">Cockpit</Link>
-          <Link href="/bd/leads">Leads</Link>
-          <Link href="/bd/advisors">Advisors</Link>
-          <Link href="/bd/tickets">Tickets</Link>
-        </>
-      )}
-      <button onClick={signOut}>Sign out</button>
+    <nav className={`nav${open ? " open" : ""}`}>
+      <div className="nav-bar">
+        <strong>{role === "admin" ? "AdviceSahi Administrator" : "AdviceSahi BD"}</strong>
+        <button className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+          onClick={() => setOpen(!open)}>
+          {open ? "✕" : "☰"}
+        </button>
+      </div>
+      <div className="nav-links">
+        {links.map(([href, label]) => (
+          <Link key={href} href={href} className={isActive(href) ? "active" : ""}>{label}</Link>
+        ))}
+        <button onClick={signOut}>Sign out</button>
+      </div>
     </nav>
   );
 }

@@ -118,6 +118,12 @@ cp .env.example .env.local   # then set NEXT_PUBLIC_SUPABASE_ANON_KEY to the sta
 npm run dev                  # http://localhost:3000
 ```
 
+## Mobile layout
+
+Below 900px wide the header collapses to the title and a ☰ button that
+opens the links as a vertical menu (closes on page change); wide tables
+scroll sideways instead of stretching the page (added 2026-12-07).
+
 ## Local testing against staging
 
 `next.config.mjs` builds the CSP from `NEXT_PUBLIC_SUPABASE_URL` (falls back

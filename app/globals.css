@@ -13,10 +13,24 @@
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
 a { color: var(--navy); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.nav { background: var(--navy); color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; }
-.nav strong { margin-right: auto; }
-.nav a { color: #fff; opacity: 0.9; }
+.nav { background: var(--navy); color: #fff; padding: 12px 24px; display: flex; gap: 20px; align-items: center; position: sticky; top: 0; z-index: 20; }
+.nav-bar { display: flex; align-items: center; justify-content: space-between; margin-right: auto; }
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav a { color: #fff; opacity: 0.85; }
+.nav a.active { opacity: 1; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 .nav button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.nav .nav-toggle { display: none; font-size: 20px; line-height: 1; padding: 6px 10px; min-width: 44px; min-height: 40px; }
+@media (max-width: 900px) {
+  .nav { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 16px; }
+  .nav-bar { margin-right: 0; }
+  .nav .nav-toggle { display: inline-block; }
+  .nav-links { display: none; flex-direction: column; align-items: stretch; gap: 0; padding-top: 8px; }
+  .nav.open .nav-links { display: flex; }
+  .nav-links a { padding: 12px 4px; border-top: 1px solid rgba(255,255,255,0.15); }
+  .nav-links button { margin: 12px 0 4px; padding: 10px 12px; }
+  .main { padding: 0 16px; margin-top: 16px; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
 .main { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
 h1 { font-size: 22px; margin: 0 0 16px; }
 h2 { font-size: 16px; margin: 24px 0 10px; }
