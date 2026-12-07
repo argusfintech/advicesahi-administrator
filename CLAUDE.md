@@ -50,6 +50,18 @@ production project, not staging.
 4. **Clients:** searchable list (name, phone, date joined). Detail shows contact details (phone masked by default), reports, policies, advisors contacted (current and past), support tickets, and policy import tickets.
 5. **Reports:** list and detail with the report content.
 6. **IRDAI approvals** (`/irdai`, added 2026-11-28): advisors with an IRDAI number, pending first, licence document link when uploaded, phones masked. Approve (with a note) sets `advisor_profiles.verified`. Reject (note required) records the reason; rejected advisors are listed with it and can be approved later (added 2026-12-05, migration 0099). Changing the number later resets to pending (DB trigger). Advisors cannot set verified/rejected on their own row (guard trigger, 0099). Kanchan is emailed whenever a number is added or changed.
+7. **BD role** (added 2026-12-07, migration 0100 in the mobile repo). BDs
+   (business development) sign in here with the same phone OTP and land on
+   `/bd`: Cockpit (today vs daily target, pipeline, stale leads, recent
+   activity), Leads (add, CSV import, search, status filter), lead detail
+   (log calls/demos/WhatsApp/objections, edit, stage, WhatsApp app link,
+   raise ticket), Advisors (only advisors who signed up with one of their
+   leads' phones, after the lead was added; counts, never client rows) and
+   Tickets. A BD can't open any admin page (redirected to `/bd`) and
+   admin-api refuses them. Their only data path is the `bd-api` function.
+   Admins get **BD team** (`/bd-team`): per-BD stats, open tickets to
+   resolve, all BD leads with a DND toggle. BD accounts live in
+   `bd_members`; the founder sends numbers and they're added server-side.
 
 ## Definitions (confirmed by founder)
 
@@ -61,6 +73,9 @@ production project, not staging.
 ## Security rules (non-negotiable)
 
 - Admin rights come only from the `admin_users` list in the staging project. Account type confers nothing.
+- BD rights come only from an active `bd_members` row, and give access only
+  through `bd-api` (own leads + advisors they brought in). Never add a BD to
+  `admin_users`.
 - The browser never holds a database service key. Only `admin-api` does.
 - Sign-in is phone + SMS code (founder decision 2026-11-10, replacing phone +
   password). reCAPTCHA and MFA step-up were built, then paused the same day;
@@ -95,6 +110,13 @@ npm install
 cp .env.example .env.local   # then set NEXT_PUBLIC_SUPABASE_ANON_KEY to the staging publishable key
 npm run dev                  # http://localhost:3000
 ```
+
+## Local testing against staging
+
+`next.config.mjs` builds the CSP from `NEXT_PUBLIC_SUPABASE_URL` (falls back
+to prod), so the UI can run locally against the staging branch
+(`mgsdupznvgbawnkznljw`) using its test-OTP numbers. On Vercel the CSP is
+unchanged (prod URL).
 
 ## Status
 

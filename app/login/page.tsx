@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { clearRole } from "@/lib/api";
 
 const OTP_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/admin-otp`;
 
@@ -12,14 +13,14 @@ const OTP_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/admin-otp`
 // server and hands back a session only for an admin (a non-admin's session
 // is revoked at once). Founder decision 2026-11-29.
 const MESSAGES: Record<string, string> = {
-  not_admin: "This number is not an administrator. Access denied.",
+  not_admin: "This number doesn't have access to this dashboard.",
   rate_limited: "Too many tries. Please wait 15 minutes.",
   invalid_phone: "Enter a valid 10-digit Indian mobile number.",
   bad_code: "That code didn't match. Try again.",
   send_failed: "Could not send the code. Try again in a minute.",
 };
 
-async function otp(body: Record<string, string>): Promise<{ ok: boolean; reason?: string; session?: { access_token: string; refresh_token: string } }> {
+async function otp(body: Record<string, string>): Promise<{ ok: boolean; reason?: string; role?: "admin" | "bd"; session?: { access_token: string; refresh_token: string } }> {
   try {
     const res = await fetch(OTP_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     return await res.json();
@@ -58,15 +59,16 @@ export default function LoginPage() {
       setError(MESSAGES[r.reason ?? ""] ?? MESSAGES.bad_code);
       return;
     }
+    clearRole();
     const { error: sessErr } = await supabase.auth.setSession(r.session);
     setBusy(false);
     if (sessErr) { setError("Sign-in failed. Try again."); return; }
-    router.replace("/dashboard");
+    router.replace(r.role === "bd" ? "/bd" : "/dashboard");
   };
 
   return (
     <div className="card form-narrow">
-      <h1>Administrator sign-in</h1>
+      <h1>AdviceSahi staff sign-in</h1>
       {!codeSent ? (
         <form onSubmit={sendCode}>
           <label>Mobile number
