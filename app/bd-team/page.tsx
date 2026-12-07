@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { RequireAdmin } from "@/components/RequireAdmin";
 import { callAdmin, fmtDate } from "@/lib/api";
@@ -71,7 +72,7 @@ export default function BdTeamPage() {
           <tbody>
             {team.map((m) => (
               <tr key={m.user_id}>
-                <td>{m.full_name} {!m.active && <span className="tag bad">inactive</span>}</td>
+                <td><Link href={`/bd-team/${m.user_id}`}>{m.full_name}</Link> {!m.active && <span className="tag bad">inactive</span>}</td>
                 <td>{fmtPhone(m.phone)}</td>
                 <td>{m.leads}</td>
                 <td className="muted">{Object.entries(m.by_stage).map(([s, n]) => `${STATUS_LABEL[s] ?? s} ${n}`).join(" · ") || "—"}</td>
@@ -117,9 +118,9 @@ export default function BdTeamPage() {
           <tbody>
             {leads.map((l) => (
               <tr key={l.id}>
-                <td>{l.full_name}</td>
+                <td><Link href={`/bd-team/lead/${l.id}`}>{l.full_name}</Link></td>
                 <td>{fmtPhone(l.phone)}</td>
-                <td>{name(l.bd_user_id)}</td>
+                <td><Link href={`/bd-team/${l.bd_user_id}`}>{name(l.bd_user_id)}</Link></td>
                 <td>{sourceLabel(l.source)}</td>
                 <td>{l.linked_advisor_id ? <span className="tag good">Signed up</span> : <span className="tag">{STATUS_LABEL[l.stage] ?? l.stage}</span>}</td>
                 <td>{fmtDate(l.last_activity_at)}</td>

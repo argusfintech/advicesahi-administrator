@@ -60,7 +60,11 @@ production project, not staging.
    Tickets. A BD can't open any admin page (redirected to `/bd`) and
    admin-api refuses them. Their only data path is the `bd-api` function.
    Admins get **BD team** (`/bd-team`): per-BD stats, open tickets to
-   resolve, all BD leads with a DND toggle. BD accounts live in
+   resolve, all BD leads with a DND toggle. Clicking a BD opens
+   `/bd-team/[bdId]` (target, counts, every lead with status, filter and
+   search); clicking a lead opens `/bd-team/lead/[id]` (pipeline steps with
+   the date each was reached, lead notes, every activity with its notes in
+   order, tickets, and the advisor it became with first payment date). BD accounts live in
    `bd_members`; the founder sends numbers and they're added server-side.
 
 ## Definitions (confirmed by founder)

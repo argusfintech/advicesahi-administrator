@@ -27,6 +27,8 @@ export type AdminAction =
   | { action: "bd_leads_all"; bd_user_id?: string }
   | { action: "bd_lead_set_dnd"; lead_id: string; dnd_flagged: boolean; reason: string }
   | { action: "bd_tickets_list" }
+  | { action: "bd_member_detail"; bd_user_id: string }
+  | { action: "bd_lead_detail"; lead_id: string }
   | { action: "bd_ticket_resolve"; ticket_id: string; resolution_notes: string };
 
 /** BD (business development) actions — bd-api only ever answers an active
