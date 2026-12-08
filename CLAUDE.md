@@ -67,7 +67,8 @@ production project, not staging.
    order, tickets, and the advisor it became with first payment date).
    **Field ops** (2026-12-08, migration 0102): BDs get a Field tab —
    Today (3 meetings/day pace, backlog, standup status, log a meeting with
-   a live camera photo + GPS, checked against the branch on the server),
+   a live camera photo geotagged with GPS; always saved, with the distance
+   from the branch recorded — never shown as "not verified"),
    Branch pipeline, Standup (AM/PM), My meetings (with proof photos), Team &
    coverage. Admins get /bd-team/field (team pace, pipeline, standups,
    latest meetings with photos) and a field section on each BD's page. BD accounts live in

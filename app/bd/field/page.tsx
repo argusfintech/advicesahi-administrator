@@ -76,7 +76,7 @@ export default function FieldToday() {
                 <span>
                   <strong>{branchLabel(m.branch)}</strong> · {m.mode === "physical" ? "In person" : "Online"}
                   <br /><span className="muted">{m.manager_name ?? "—"} · {m.outcome}{m.stage_advanced_to ? ` · moved to ${FO_STAGE_LABEL[m.stage_advanced_to]}` : ""}</span>
-                  <br /><span className={`tag ${m.geo_verdict === "verified" ? "good" : "warn"}`}>{m.geo_verdict === "verified" ? "Location verified" : "Location flagged"}</span> <span className="muted">{m.geo_reason}</span>
+                  <br /><span className="tag good">{m.mode === "physical" ? "Geotagged" : "Screenshot"}</span> <span className="muted">{m.geo_reason}</span>
                 </span>
                 <span className="muted" style={{ whiteSpace: "nowrap" }}>{fmtDateTime(m.created_at)}</span>
               </div>
@@ -118,7 +118,7 @@ function LogMeeting({ bdName, onCancel, onSaved }: { bdName: string; onCancel: (
         manager_email: f.manager_email || null, outcome: f.outcome, stage_advanced_to: f.stage || null, notes: f.notes || null,
         photo_b64: cap.photo_b64, gps: cap.gps,
       });
-      onSaved(`Meeting at ${branchLabel(branch)} saved. ${r.meeting.geo_verdict === "verified" ? "Location verified." : `Location flagged: ${r.meeting.geo_reason}`}`);
+      onSaved(`Meeting at ${branchLabel(branch)} saved. ${r.meeting.geo_reason}`);
     } catch (err) { setError((err as Error).message); setBusy(false); }
   };
 

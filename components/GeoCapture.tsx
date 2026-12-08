@@ -103,7 +103,7 @@ export function GeoCapture({ mode, branchText, bdName, value, onChange }: {
         <>
           {/* eslint-disable-next-line @next/next/no-img-element -- local data URL preview */}
           <img src={value.preview} alt="Proof" style={{ width: "100%", maxWidth: 520, borderRadius: 8, display: "block" }} />
-          {value.gps && <p className="muted">Location captured (±{Math.round(value.gps.acc)} m). It's checked against the branch when you save.</p>}
+          {value.gps && <p className="muted">Geotagged: GPS ±{Math.round(value.gps.acc)} m is stamped on the photo and saved with the meeting.</p>}
           <div className="actions"><button type="button" className="btn secondary" onClick={() => onChange(null)}>Retake</button></div>
         </>
       ) : mode === "physical" ? (

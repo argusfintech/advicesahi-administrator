@@ -52,7 +52,7 @@ export default function FieldOverview() {
                     <td>{branchLabel(m.branch)}</td>
                     <td>{m.mode === "physical" ? "In person" : "Online"}</td>
                     <td>{m.manager_name ?? "—"}<div className="muted">{m.outcome}{m.stage_advanced_to ? ` → ${FO_STAGE_LABEL[m.stage_advanced_to]}` : ""}</div></td>
-                    <td><span className={`tag ${m.geo_verdict === "verified" ? "good" : "warn"}`}>{m.geo_verdict === "verified" ? "Verified" : "Flagged"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 220 }}>{m.geo_reason}</div></td>
+                    <td><span className="tag good">{m.mode === "physical" ? "Geotagged" : "Screenshot"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 220 }}>{m.geo_reason}</div></td>
                     <td><ProofLink meetingId={m.id} as="admin" /></td>
                   </tr>
                 ))}

@@ -37,7 +37,7 @@ function MeetingTable({ rows }: { rows: Meeting[] }) {
             <td>{m.mode === "physical" ? "In person" : "Online"}</td>
             <td>{m.manager_name ?? "—"}</td>
             <td>{m.outcome}{m.stage_advanced_to && <div className="muted">→ {FO_STAGE_LABEL[m.stage_advanced_to]}</div>}{m.notes && <div className="muted" style={{ whiteSpace: "normal", maxWidth: 260 }}>{m.notes}</div>}</td>
-            <td><span className={`tag ${m.geo_verdict === "verified" ? "good" : "warn"}`}>{m.geo_verdict === "verified" ? "Verified" : "Flagged"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 220 }}>{m.geo_reason}</div></td>
+            <td><span className="tag good">{m.mode === "physical" ? "Geotagged" : "Screenshot"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 220 }}>{m.geo_reason}</div></td>
             <td><ProofLink meetingId={m.id} as="bd" /></td>
           </tr>
         ))}

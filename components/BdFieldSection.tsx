@@ -62,7 +62,7 @@ export function BdFieldSection({ bdUserId }: { bdUserId: string }) {
                 <td>{m.mode === "physical" ? "In person" : "Online"}</td>
                 <td>{m.manager_name ?? "—"}<div className="muted">{fmtPhone(m.manager_phone)}</div></td>
                 <td style={{ whiteSpace: "normal", maxWidth: 260 }}>{m.outcome}{m.stage_advanced_to ? ` → ${FO_STAGE_LABEL[m.stage_advanced_to]}` : ""}{m.notes && <div className="muted">{m.notes}</div>}</td>
-                <td><span className={`tag ${m.geo_verdict === "verified" ? "good" : "warn"}`}>{m.geo_verdict === "verified" ? "Verified" : "Flagged"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 200 }}>{m.geo_reason}</div></td>
+                <td><span className="tag good">{m.mode === "physical" ? "Geotagged" : "Screenshot"}</span><div className="muted" style={{ whiteSpace: "normal", maxWidth: 200 }}>{m.geo_reason}</div></td>
                 <td><ProofLink meetingId={m.id} as="admin" /></td>
               </tr>
             ))}
