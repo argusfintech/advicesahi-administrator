@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { RequireAdmin } from "@/components/RequireAdmin";
+import { BdFieldSection } from "@/components/BdFieldSection";
 import { callAdmin, fmtDate } from "@/lib/api";
 import { ACTIVITY_LABEL, STATUS_LABEL, STATUS_ORDER, fmtPhone, sourceLabel, statusTone } from "@/lib/bd";
 
@@ -92,6 +93,8 @@ export default function BdMemberPage() {
               </tbody>
             </table>
           )}
+
+          <BdFieldSection bdUserId={d.member.user_id} />
         </>
       )}
     </RequireAdmin>

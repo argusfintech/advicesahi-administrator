@@ -64,7 +64,13 @@ production project, not staging.
    `/bd-team/[bdId]` (target, counts, every lead with status, filter and
    search); clicking a lead opens `/bd-team/lead/[id]` (pipeline steps with
    the date each was reached, lead notes, every activity with its notes in
-   order, tickets, and the advisor it became with first payment date). BD accounts live in
+   order, tickets, and the advisor it became with first payment date).
+   **Field ops** (2026-12-08, migration 0102): BDs get a Field tab —
+   Today (3 meetings/day pace, backlog, standup status, log a meeting with
+   a live camera photo + GPS, checked against the branch on the server),
+   Branch pipeline, Standup (AM/PM), My meetings (with proof photos), Team &
+   coverage. Admins get /bd-team/field (team pace, pipeline, standups,
+   latest meetings with photos) and a field section on each BD's page. BD accounts live in
    `bd_members`; the founder sends numbers and they're added server-side.
 
 ## Definitions (confirmed by founder)

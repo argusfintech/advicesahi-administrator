@@ -38,7 +38,7 @@ export function Nav() {
   const links = role === "admin"
     ? [["/dashboard", "Dashboard"], ["/advisors", "Advisors"], ["/irdai", "IRDAI approvals"], ["/clients", "Clients"],
        ["/reports", "Reports"], ["/incidents", "Incidents"], ["/bd-team", "BD team"]]
-    : [["/bd", "Cockpit"], ["/bd/leads", "Leads"], ["/bd/advisors", "Advisors"], ["/bd/tickets", "Tickets"]];
+    : [["/bd", "Cockpit"], ["/bd/leads", "Leads"], ["/bd/field", "Field"], ["/bd/advisors", "Advisors"], ["/bd/tickets", "Tickets"]];
   const isActive = (href: string) =>
     href === "/bd" ? pathname === "/bd" : pathname === href || pathname.startsWith(`${href}/`);
 

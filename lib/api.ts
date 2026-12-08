@@ -29,6 +29,9 @@ export type AdminAction =
   | { action: "bd_tickets_list" }
   | { action: "bd_member_detail"; bd_user_id: string }
   | { action: "bd_lead_detail"; lead_id: string }
+  | { action: "fo_overview" }
+  | { action: "fo_bd_field"; bd_user_id: string }
+  | { action: "fo_proof_url"; meeting_id: string }
   | { action: "bd_ticket_resolve"; ticket_id: string; resolution_notes: string };
 
 /** BD (business development) actions — bd-api only ever answers an active
@@ -46,7 +49,18 @@ export type BdAction =
   | { action: "ticket_create"; lead_id?: string | null; category: "tech" | "payment" | "other"; description: string }
   | { action: "tickets_list" }
   | { action: "advisors_list" }
-  | { action: "advisor_detail"; advisor_id: string };
+  | { action: "advisor_detail"; advisor_id: string }
+  | { action: "fo_home" }
+  | { action: "fo_branches" }
+  | { action: "fo_meeting_log"; branch_id: string; mode: "physical" | "online"; manager_name: string; manager_phone?: string | null; manager_email?: string | null; outcome: string; stage_advanced_to?: string | null; notes?: string | null; photo_b64: string; gps?: { lat: number; lng: number; acc: number } | null }
+  | { action: "fo_meetings_list" }
+  | { action: "fo_proof_url"; meeting_id: string }
+  | { action: "fo_pipeline" }
+  | { action: "fo_branch_lead_update"; branch_lead_id: string; stage?: string; users_onboarded?: number; notes?: string | null }
+  | { action: "fo_standup_get"; date?: string }
+  | { action: "fo_standup_save"; period: "am" | "pm"; q1?: string | null; q2?: string | null; q3?: string | null; q4?: string | null }
+  | { action: "fo_team" }
+  | { action: "fo_coverage" };
 
 /** Every admin call goes through the admin-api function, which re-checks
  *  the admin list and password-based sign-in on the server. */
