@@ -16,7 +16,7 @@ type Lead = {
   id: string; bd_user_id: string; full_name: string; phone: string; email: string | null; source: string; territory: string | null;
   stage: string; dnd_flagged: boolean; linked_advisor_id: string | null; last_activity_at: string | null; created_at: string;
 };
-type Ticket = { id: string; bd_user_id: string; lead_name: string | null; category: string; description: string; status: string; resolution_notes: string | null; created_at: string };
+type Ticket = { id: string; bd_user_id: string; lead_name: string | null; category: string; description: string; status: string; resolution_notes: string | null; created_at: string; updated_at: string };
 
 // Admin oversight of the BD leads system (migration 0100). BDs themselves use
 // /bd; this page is admin-only (admin-api refuses BDs).
@@ -60,6 +60,7 @@ export default function BdTeamPage() {
   };
 
   const open = (tickets ?? []).filter((t) => t.status === "open");
+  const closed = (tickets ?? []).filter((t) => t.status !== "open");
 
   return (
     <RequireAdmin>
@@ -106,6 +107,19 @@ export default function BdTeamPage() {
           <p>{t.description}</p>
           <textarea rows={2} placeholder="Resolution note (5+ characters)" value={notes[t.id] ?? ""} onChange={(e) => setNotes({ ...notes, [t.id]: e.target.value })} />
           <div className="actions"><button className="btn" disabled={busy} onClick={() => resolve(t)}>Mark resolved</button></div>
+        </div>
+      ))}
+
+      <h2>Closed tickets ({closed.length})</h2>
+      {tickets && closed.length === 0 && <p className="card muted">No closed tickets.</p>}
+      {closed.map((t) => (
+        <div key={t.id} className="card" style={{ marginBottom: 12 }}>
+          <div className="split">
+            <span><strong>{t.category}</strong> · {name(t.bd_user_id)}{t.lead_name ? ` · lead: ${t.lead_name}` : ""} <span className="tag good">resolved</span></span>
+            <span className="muted">raised {fmtDate(t.created_at)} · closed {fmtDate(t.updated_at)}</span>
+          </div>
+          <p>{t.description}</p>
+          {t.resolution_notes && <p className="muted"><strong>Resolution:</strong> {t.resolution_notes}</p>}
         </div>
       ))}
 

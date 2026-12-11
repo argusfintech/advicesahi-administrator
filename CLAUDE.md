@@ -60,7 +60,7 @@ production project, not staging.
    Tickets. A BD can't open any admin page (redirected to `/bd`) and
    admin-api refuses them. Their only data path is the `bd-api` function.
    Admins get **BD team** (`/bd-team`): per-BD stats, open tickets to
-   resolve, all BD leads with a DND toggle. Clicking a BD opens
+   resolve, closed tickets with their resolution note (added 2026-12-11), all BD leads with a DND toggle. Clicking a BD opens
    `/bd-team/[bdId]` (target, counts, every lead with status, filter and
    search); clicking a lead opens `/bd-team/lead/[id]` (pipeline steps with
    the date each was reached, lead notes, every activity with its notes in
@@ -114,6 +114,9 @@ production project, not staging.
 - Exception (founder decision 2026-12-07): the first two BDs, Joseph
   Sugirtharaj and Muralidharan Swaminathan, sign in with phones that are also
   their advisor accounts in the app.
+  2026-12-11: Joseph removed as a BD at the founder's request (bd_members row
+  deleted; he had no BD leads, activity, meetings or tickets). His advisor
+  account is untouched. Prod now: 3 admins, 1 BD (Muralidharan).
 - Last-opened tracking is not built. It was deferred by the founder.
 - Support tickets and policy import tickets are read-only for now.
 
